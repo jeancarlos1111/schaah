@@ -46,3 +46,10 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

@@ -28,6 +28,7 @@ import {
   periodosParaDisponibilidad,
 } from '../../../core/domain/rules/periodoDisponibilidadRules';
 import { alcanceDe } from '../../auth/middlewares/alcancePfg';
+import { buscarPeriodoVigente } from '../../periodos/periodoVigente';
 import { profesorPropioId } from '../profesorPropio';
 import { validarTresDiasDisponibilidad } from '../../../core/domain/rules/adscripcionRules';
 import { normalizarNivelPiso } from '../../../core/domain/rules/pisoRules';
@@ -48,11 +49,9 @@ function datosComplementariosDocente(body: Record<string, unknown>) {
   };
 }
 
-// Helper para recuperar el período académico vigente (ACTIVO primero; luego el BORRADOR más reciente)
+// Helper para recuperar el período académico vigente (cualquier período no cerrado más reciente)
 async function getPeriodoActivo() {
-  let periodo =
-    (await prisma.periodoAcademico.findFirst({ where: { estado: 'ACTIVO' }, orderBy: { createdAt: 'desc' } })) ??
-    (await prisma.periodoAcademico.findFirst({ where: { estado: 'BORRADOR' }, orderBy: { createdAt: 'desc' } }));
+  let periodo = await buscarPeriodoVigente();
 
   if (!periodo) {
     periodo = await prisma.periodoAcademico.upsert({
