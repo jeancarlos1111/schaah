@@ -22,14 +22,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- UIkit 3 CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.13/dist/css/uikit.min.css" />
+  <!-- UIkit 3.25.31 CSS (Self-hosted + SRI) -->
+  <link rel="stylesheet" href="/css/vendor/uikit.min.css" integrity="sha384-hVF9H2kenPVqIht4fjn4bYjxkWKDZfl2i9p1MSURkkKzPNJ0LOIB63oJTlSY5Kmr" crossorigin="anonymous" />
   <!-- Clean Enterprise CSS -->
   <link rel="stylesheet" href="/css/style.css?v=2.0.5">
   
-  <!-- UIkit JS -->
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.13/dist/js/uikit.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.13/dist/js/uikit-icons.min.js"></script>
+  <!-- UIkit 3.25.31 JS (Self-hosted + SRI) -->
+  <script src="/js/vendor/uikit.min.js" integrity="sha384-I72JPqtkGeu+WAADNYQSvj398kGRyALThcIFjR8/Clv9dggghSlPrnR898kZsDwp" crossorigin="anonymous"></script>
+  <script src="/js/vendor/uikit-icons.min.js" integrity="sha384-wLYst7EJsBHYu4fLGBkkb7d84thj1ZlKffBgbOVCpCFhdCQc7OHuScIPrALa35PX" crossorigin="anonymous"></script>
 </head>
 <body class="login-clean-body">
 
@@ -66,6 +66,7 @@
 
       <!-- Formulario con Espaciado Robusto -->
       <form action="/login" method="POST" class="login-form-clean">
+        <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
         <div class="form-group-clean">
           <label class="label-clean" for="email">Correo Institucional</label>
           <div class="input-wrap-clean">

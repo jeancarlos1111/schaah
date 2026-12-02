@@ -204,6 +204,12 @@
 .role-coordinador_pfg { color: var(--brand-accent); }
 .role-docente { color: var(--accent-green); }
 
+.logout-inline-form {
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+}
+
 .btn-logout-ghost {
   display: inline-flex;
   align-items: center;
@@ -213,9 +219,11 @@
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   color: var(--text-muted) !important;
+  font-family: inherit;
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none !important;
+  cursor: pointer;
   transition: all 0.15s ease;
 }
 

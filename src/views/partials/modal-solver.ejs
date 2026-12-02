@@ -365,23 +365,51 @@
 
       data.resultado.asignaciones.forEach(function(asig) {
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><span class="font-mono text-xs font-semibold text-white">${asig.codigoSeccion}</span></td>
-          <td>
-            <div class="text-sm font-medium text-white">${asig.nombreMateria}</div>
-            <div class="text-xs text-muted">${asig.tipoBloque}</div>
-          </td>
-          <td>
-            <div class="text-sm text-white">${asig.profesorNombre}</div>
-          </td>
-          <td>
-            <span class="status-pill indicator-amber font-mono text-xs">${asig.dia}</span>
-            <div class="text-xs text-muted uk-margin-xxsmall-top font-mono" style="margin-top: 3px;">${asig.horaInicio12} - ${asig.horaFin12}</div>
-          </td>
-          <td>
-            <span class="status-pill indicator-blue font-mono text-xs">${asig.codigoEspacio}</span>
-          </td>
-        `;
+
+        const tdSeccion = document.createElement('td');
+        const spanSeccion = document.createElement('span');
+        spanSeccion.className = 'font-mono text-xs font-semibold text-white';
+        spanSeccion.textContent = String(asig.codigoSeccion ?? '');
+        tdSeccion.appendChild(spanSeccion);
+
+        const tdMateria = document.createElement('td');
+        const divMateria = document.createElement('div');
+        divMateria.className = 'text-sm font-medium text-white';
+        divMateria.textContent = String(asig.nombreMateria ?? '');
+        const divTipo = document.createElement('div');
+        divTipo.className = 'text-xs text-muted';
+        divTipo.textContent = String(asig.tipoBloque ?? '');
+        tdMateria.appendChild(divMateria);
+        tdMateria.appendChild(divTipo);
+
+        const tdDocente = document.createElement('td');
+        const divDocente = document.createElement('div');
+        divDocente.className = 'text-sm text-white';
+        divDocente.textContent = String(asig.profesorNombre ?? '');
+        tdDocente.appendChild(divDocente);
+
+        const tdHorario = document.createElement('td');
+        const spanDia = document.createElement('span');
+        spanDia.className = 'status-pill indicator-amber font-mono text-xs';
+        spanDia.textContent = String(asig.dia ?? '');
+        const divHora = document.createElement('div');
+        divHora.className = 'text-xs text-muted uk-margin-xxsmall-top font-mono';
+        divHora.style.marginTop = '3px';
+        divHora.textContent = `${asig.horaInicio12 ?? ''} - ${asig.horaFin12 ?? ''}`;
+        tdHorario.appendChild(spanDia);
+        tdHorario.appendChild(divHora);
+
+        const tdEspacio = document.createElement('td');
+        const spanEspacio = document.createElement('span');
+        spanEspacio.className = 'status-pill indicator-blue font-mono text-xs';
+        spanEspacio.textContent = String(asig.codigoEspacio ?? '');
+        tdEspacio.appendChild(spanEspacio);
+
+        tr.appendChild(tdSeccion);
+        tr.appendChild(tdMateria);
+        tr.appendChild(tdDocente);
+        tr.appendChild(tdHorario);
+        tr.appendChild(tdEspacio);
         tbody.appendChild(tr);
       });
 

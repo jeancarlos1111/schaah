@@ -502,10 +502,20 @@
 
       // Feedback de advertencias si las hay
       const feedbackDiv = document.getElementById('feedback-drop-container');
+      feedbackDiv.textContent = '';
       if (res.advertencias && res.advertencias.length > 0) {
-        feedbackDiv.innerHTML = `<div class="alert-clean-warning">${res.advertencias.join('<br>')}</div>`;
+        const alerta = document.createElement('div');
+        alerta.className = 'alert-clean-warning';
+        res.advertencias.forEach((adv, idx) => {
+          if (idx > 0) alerta.appendChild(document.createElement('br'));
+          alerta.appendChild(document.createTextNode(String(adv)));
+        });
+        feedbackDiv.appendChild(alerta);
       } else {
-        feedbackDiv.innerHTML = `<div class="alert-clean-success">✓ Movimiento verificado y legalmente factible.</div>`;
+        const okDiv = document.createElement('div');
+        okDiv.className = 'alert-clean-success';
+        okDiv.textContent = '✓ Movimiento verificado y legalmente factible.';
+        feedbackDiv.appendChild(okDiv);
       }
 
       UIkit.modal('#modal-confirmar-asignacion').show();
@@ -580,7 +590,7 @@
   }
 
   // Exportación Oficial de Horario UBV (Formato Eje Geopolítico Regional Salto Kerepakupai Vena - 40 min)
-  const FORMATO_OFICIAL_DATA = <%- JSON.stringify(typeof formatoOficial !== 'undefined' ? formatoOficial : null) %>;
+  const FORMATO_OFICIAL_DATA = <%- JSON.stringify(typeof formatoOficial !== 'undefined' ? formatoOficial : null).replace(/</g, '\\u003c') %>;
 
   function exportarHorarioPDF() {
     if (!window.jspdf || !window.jspdf.jsPDF) {

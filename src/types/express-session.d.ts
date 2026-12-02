@@ -13,6 +13,7 @@ declare module 'express-session' {
       profesorId?: string | null;
     };
     ofertaPreviewToken?: string;
+    csrfToken?: string;
   }
 }
 

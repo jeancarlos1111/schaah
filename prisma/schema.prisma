@@ -428,3 +428,14 @@ model BitacoraAuditoria {
   @@map("bitacora_auditoria")
 }
 
+// Almacén persistente de sesiones HTTP en SQLite (reemplaza MemoryStore - OWASP A05)
+model SesionHttp {
+  sid       String   @id
+  datos     String
+  expiraEn  DateTime @map("expira_en")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([expiraEn])
+  @@map("sesiones_http")
+}
+

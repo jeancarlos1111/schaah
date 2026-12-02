@@ -1,4 +1,4 @@
-import express, { Request, Response } from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import session from 'express-session';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -20,24 +20,37 @@ import { tablero } from './modules/tablero/TableroController';
 import { attachUserToLocals, requireAuth } from './modules/auth/middlewares/authMiddleware';
 import { cargarAlcancePfg } from './modules/auth/middlewares/alcancePfg';
 import { enableSqliteWal } from './core/database/prisma';
+import { securityHeadersMiddleware } from './core/security/securityHeaders';
+import { csrfMiddleware } from './core/security/csrf';
+import { obtenerSecretoSesion } from './core/security/sessionConfig';
+import { PrismaSessionStore } from './core/security/sqliteSessionStore';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.disable('x-powered-by');
+if (process.env.TRUST_PROXY === '1' || process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 // Inicialización de SQLite en modo WAL
 enableSqliteWal();
+
+// Cabeceras de seguridad HTTP (CSP, X-Frame-Options, nosniff, HSTS)
+app.use(securityHeadersMiddleware);
 
 // Middleware básico de Express
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Sesiones HTTP
+// Sesiones HTTP persistentes en SQLite (reemplaza MemoryStore)
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || 'sahad_default_secret_dev',
+    store: new PrismaSessionStore(),
+    secret: obtenerSecretoSesion(),
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -48,6 +61,9 @@ app.use(
     },
   })
 );
+
+// Protección CSRF (Synchronizer Token Pattern)
+app.use(csrfMiddleware);
 
 // Inyección de usuario de sesión en todas las plantillas
 app.use(attachUserToLocals);
@@ -89,6 +105,24 @@ app.get('/health', (req: Request, res: Response) => {
     system: 'SAHAD - UBV Kerepakupai Vena',
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
+  });
+});
+
+// Manejador global de errores (evita fuga de stack traces en producción)
+app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
+  console.error('[SAHAD-UBV] Error no controlado:', err);
+  const mensaje =
+    process.env.NODE_ENV === 'production'
+      ? 'Ha ocurrido un error interno en el servidor.'
+      : err.message || 'Ha ocurrido un error inesperado.';
+
+  if (req.headers.accept?.includes('application/json')) {
+    return res.status(500).json({ ok: false, error: mensaje });
+  }
+  return res.status(500).render('pages/error', {
+    title: 'Error del Servidor',
+    statusCode: 500,
+    mensaje,
   });
 });
 

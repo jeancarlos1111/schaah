@@ -13,7 +13,10 @@
         </a>
       </div>
       <div>
-        <a href="/logout" class="uk-button uk-button-default uk-border-rounded">Cerrar Sesión</a>
+        <form action="/logout" method="POST" class="uk-margin-remove">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+          <button type="submit" class="uk-button uk-button-default uk-border-rounded">Cerrar Sesión</button>
+        </form>
       </div>
     </div>
   </div>

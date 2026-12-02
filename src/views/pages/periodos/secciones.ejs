@@ -779,12 +779,26 @@
         if (ucsActualesPfg.length === 0) {
           selectUc.innerHTML = '<option value="">-- No hay UCs registradas para este PFG --</option>';
         } else {
-          selectUc.innerHTML = '<option value="">-- Seleccionar Unidad Curricular --</option>' +
-            ucsActualesPfg.map(u => 
-              `<option value="${u.id}" data-codigo="${u.codigo}" data-ht="${u.horasTeoricas}" data-hp="${u.horasPracticas}" data-bloques="${u.bloques90Min}" data-espacio="${u.tipoEspacioRequerido}" data-trayecto="${u.trayecto}" data-tramo="${u.tramo}">
-                ${u.trayecto === null || u.tramo === null ? 'Sin trayecto' : 'T' + u.trayecto + '-M' + u.tramo} | ${u.codigo} - ${u.nombre} (${u.horasLectivas}h lectivas)
-              </option>`
-            ).join('');
+          selectUc.innerHTML = '';
+          const optDefault = document.createElement('option');
+          optDefault.value = '';
+          optDefault.textContent = '-- Seleccionar Unidad Curricular --';
+          selectUc.appendChild(optDefault);
+
+          ucsActualesPfg.forEach(u => {
+            const opt = document.createElement('option');
+            opt.value = String(u.id);
+            opt.dataset.codigo = String(u.codigo ?? '');
+            opt.dataset.ht = String(u.horasTeoricas ?? '');
+            opt.dataset.hp = String(u.horasPracticas ?? '');
+            opt.dataset.bloques = String(u.bloques90Min ?? '');
+            opt.dataset.espacio = String(u.tipoEspacioRequerido ?? '');
+            opt.dataset.trayecto = String(u.trayecto ?? '');
+            opt.dataset.tramo = String(u.tramo ?? '');
+            const etiquetaTrayecto = (u.trayecto === null || u.tramo === null) ? 'Sin trayecto' : ('T' + u.trayecto + '-M' + u.tramo);
+            opt.textContent = `${etiquetaTrayecto} | ${u.codigo} - ${u.nombre} (${u.horasLectivas}h lectivas)`;
+            selectUc.appendChild(opt);
+          });
         }
       } else {
         selectUc.innerHTML = '<option value="">-- Error al cargar catálogo --</option>';

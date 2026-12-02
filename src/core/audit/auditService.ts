@@ -5,7 +5,7 @@ export interface RegistrarAuditoriaParams {
   usuarioEmail: string;
   usuarioNombre: string;
   rol: string;
-  accion: 'CREAR' | 'EDITAR' | 'ELIMINAR' | 'ACTIVAR' | 'DESACTIVAR' | 'LOGIN' | 'IMPORTAR' | 'SOLVER';
+  accion: 'CREAR' | 'EDITAR' | 'ELIMINAR' | 'ACTIVAR' | 'DESACTIVAR' | 'LOGIN' | 'LOGIN_FALLIDO' | 'IMPORTAR' | 'SOLVER';
   entidad: 'USUARIO' | 'ROL' | 'ESPACIO' | 'DOCENTE' | 'SECCION' | 'HORARIO' | 'PERIODO' | 'MALLA' | 'OFERTA' | 'DISPONIBILIDAD';
   entidadId?: string | null;
   detalles?: string | null;
